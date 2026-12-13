@@ -2,666 +2,754 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080e18">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
 
-  <title>IndusPulse | Smart Industrial IoT Monitoring</title>
+<title>IndusPulse | Smart Industrial IoT Monitoring</title>
 
-  <meta name="description" content="IndusPulse is an ESP8266-based Smart Industrial IoT Monitoring System featuring temperature, humidity, motion detection, automated ventilation and cloud monitoring.">
+<meta name="description" content="IndusPulse is an ESP8266-based Smart Industrial IoT Monitoring System featuring temperature, humidity, motion detection, automated ventilation and cloud monitoring.">
 
-  <style>
-    :root {
-      --bg: #080e18;
-      --panel: #101b2b;
-      --panel2: #142238;
-      --border: #26374e;
-      --text: #edf4ff;
-      --muted: #91a3ba;
-      --blue: #45a5ff;
-      --cyan: #42d5e8;
-      --green: #38d99a;
-      --gold: #d9b66c;
-    }
+<style>
+:root {
+  --bg: #080e18;
+  --panel: #111d2e;
+  --panel2: #17263b;
+  --border: #293d56;
+  --text: #edf4ff;
+  --muted: #9aabc0;
+  --cyan: #43c9e8;
+  --blue: #358ff0;
+  --green: #3bdda1;
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-    a { text-decoration: none; color: inherit; }
+a { text-decoration: none; }
 
-    .container {
-      width: min(1440px, 94%);
-      margin: auto;
-    }
+.container {
+  width: min(1250px, 92%);
+  margin: auto;
+}
 
-    header {
-      background: rgba(8,14,24,.96);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-    }
+/* NAVIGATION */
 
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+header {
+  background: rgba(8,14,24,.97);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-    .brand {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
+nav {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
 
-    .brand span { color: var(--cyan); }
+.logo {
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
 
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+.logo span { color: var(--cyan); }
 
-    .nav-links a:hover { color: var(--cyan); }
+.navlinks {
+  display: flex;
+  gap: 24px;
+}
 
-    .status {
-      color: var(--green);
-      font-size: 12px;
-      font-weight: bold;
-      border: 1px solid #286d59;
-      background: #102a26;
-      padding: 7px 12px;
-      border-radius: 30px;
-      white-space: nowrap;
-    }
+.navlinks a {
+  color: var(--muted);
+  font-size: 13px;
+}
 
-    .hero {
-      padding: 76px 0 55px;
-      background:
-        radial-gradient(ellipse at 80% 20%, #153a5b55, transparent 45%),
-        radial-gradient(ellipse at 10% 70%, #164c5b33, transparent 45%);
-    }
+.navlinks a:hover { color: var(--cyan); }
 
-    .eyebrow {
-      color: var(--cyan);
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 3px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
+.status {
+  color: var(--green);
+  font-size: 11px;
+  border: 1px solid #286b55;
+  border-radius: 30px;
+  padding: 7px 12px;
+}
 
-    h1 {
-      font-size: clamp(38px, 6vw, 65px);
-      line-height: 1.1;
-      max-width: 850px;
-      margin-bottom: 22px;
-    }
+/* HERO */
 
-    h1 span { color: var(--cyan); }
+.hero {
+  padding: 85px 0 70px;
+  background:
+    radial-gradient(ellipse at 85% 20%, #174b6c55, transparent 45%),
+    radial-gradient(ellipse at 10% 80%, #164c5b33, transparent 45%);
+}
 
-    .hero p {
-      color: var(--muted);
-      max-width: 760px;
-      font-size: 17px;
-      margin-bottom: 28px;
-    }
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
 
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
 
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      transition: .2s;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
+h1 span { color: var(--cyan); }
 
-    .btn:hover { transform: translateY(-2px); }
+.hero p {
+  color: var(--muted);
+  max-width: 760px;
+  font-size: 17px;
+  margin-bottom: 28px;
+}
 
-    .btn-primary {
-      background: linear-gradient(120deg, #1688ed, #24b9d4);
-      color: white;
-      border: none;
-    }
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-    .btn-secondary {
-      background: var(--panel);
-      color: var(--text);
-    }
+.btn {
+  display: inline-block;
+  text-align: center;
+  border-radius: 8px;
+  padding: 12px 19px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: .2s;
+}
 
-    section { padding: 45px 0; }
+.btn:hover {
+  transform: translateY(-2px);
+}
 
-    .section-heading { margin-bottom: 24px; }
+.primary {
+  background: linear-gradient(120deg, #2185ed, #24b9d3);
+  color: white;
+}
 
-    .section-heading h2 {
-      font-size: 27px;
-      margin-bottom: 6px;
-    }
+.secondary {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
 
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
-    }
+/* SECTIONS */
 
-    .monitor-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: stretch;
-    }
+section { padding: 48px 0; }
 
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      min-width: 0;
-    }
+.section-title { margin-bottom: 25px; }
 
-    .panel-header {
-      padding: 17px 19px;
-      background: var(--panel2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+.section-title h2 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
 
-    .panel-header h3 { font-size: 16px; }
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
-    .panel-header small {
-      color: var(--muted);
-      font-size: 11px;
-    }
+/* PLATFORM ACCESS CARDS */
 
-    .live-dot {
-      display: inline-block;
-      height: 8px;
-      width: 8px;
-      background: var(--green);
-      border-radius: 50%;
-      margin-right: 5px;
-    }
+.monitor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
 
-    .frame-wrap {
-      height: 610px;
-      background: #f5f7fa;
-      position: relative;
-    }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: .25s;
+}
 
-    .frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: white;
-    }
+.card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
 
-    .frame-note {
-      color: var(--muted);
-      font-size: 12px;
-      padding: 12px 16px;
-      background: var(--panel);
-    }
+.card-top {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--border);
+  padding: 20px;
+}
 
-    .panel-actions {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      padding: 14px;
-      border-top: 1px solid var(--border);
-    }
+.card-top h3 {
+  font-size: 19px;
+  margin-bottom: 3px;
+}
 
-    .panel-actions .btn {
-      font-size: 12px;
-      padding: 9px 13px;
-    }
+.card-top p {
+  color: var(--muted);
+  font-size: 12px;
+}
 
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+.card-body {
+  padding: 27px;
+  flex: 1;
+}
 
-    .feature {
-      padding: 22px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
+.platform-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 15px;
+  background: #183950;
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  font-size: 31px;
+  margin-bottom: 19px;
+}
 
-    .feature .symbol {
-      font-size: 27px;
-      margin-bottom: 12px;
-    }
+.card-body h4 {
+  font-size: 19px;
+  margin-bottom: 9px;
+}
 
-    .feature h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
+.card-body p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
-    .feature p {
-      color: var(--muted);
-      font-size: 13px;
-    }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
 
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
+.tag {
+  font-size: 11px;
+  color: #a8d9ec;
+  background: #163146;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
 
-    .tech {
-      text-align: center;
-      padding: 17px 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+.card-bottom {
+  border-top: 1px solid var(--border);
+  padding: 18px 22px;
+}
 
-    .architecture {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-    }
+.card-bottom .btn {
+  width: 100%;
+}
 
-    .arch-item {
-      display: inline-block;
-      padding: 13px 18px;
-      border: 1px solid #317b9e;
-      border-radius: 8px;
-      background: #10283b;
-      margin: 6px;
-      font-size: 13px;
-    }
+.access-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+  text-align: center;
+}
 
-    .arrow {
-      color: var(--cyan);
-      font-size: 22px;
-      margin: 3px;
-    }
+/* FEATURES */
 
-    .disclaimer {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 15px;
-    }
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
 
-    footer {
-      margin-top: 40px;
-      border-top: 1px solid var(--border);
-      padding: 30px 0;
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-    }
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
 
-    footer strong { color: var(--cyan); }
+.feature .emoji {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
 
-    @media(max-width: 950px) {
-      .monitor-grid { grid-template-columns: 1fr; }
-      .frame-wrap { height: 600px; }
-      .features { grid-template-columns: repeat(2, 1fr); }
-      .tech-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+.feature h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
 
-    @media(max-width: 600px) {
-      .nav-links { display: none; }
-      .brand { font-size: 21px; }
-      .hero { padding: 48px 0 35px; }
-      .hero p { font-size: 14px; }
-      .features { grid-template-columns: 1fr; }
-      .frame-wrap { height: 520px; }
-      .panel-header { align-items: flex-start; }
-    }
-  </style>
+.feature p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* TECHNOLOGIES */
+
+.techgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.tech {
+  padding: 17px 8px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ARCHITECTURE */
+
+.architecture {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 13px;
+  text-align: center;
+}
+
+.arch {
+  display: inline-block;
+  background: #132c40;
+  border: 1px solid #287c9e;
+  padding: 12px 17px;
+  border-radius: 8px;
+  margin: 6px;
+  font-size: 13px;
+}
+
+.arrow {
+  color: var(--cyan);
+  font-size: 21px;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer .logo { margin-bottom: 8px; }
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .monitor-grid { grid-template-columns: 1fr; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .techgrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 560px) {
+  .navlinks { display: none; }
+  .hero { padding: 55px 0 40px; }
+  .hero p { font-size: 14px; }
+  .features { grid-template-columns: 1fr; }
+  .card-body { padding: 22px; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="container navbar">
-    <a class="brand" href="#">INDUS<span>PULSE</span></a>
+<div class="container">
+<nav>
 
-    <nav class="nav-links">
-      <a href="#overview">Overview</a>
-      <a href="#monitoring">Monitoring</a>
-      <a href="#features">Features</a>
-      <a href="#technology">Technology</a>
-    </nav>
+<a href="#" class="logo">INDUS<span>PULSE</span></a>
 
-    <div class="status">● PROJECT ONLINE</div>
-  </div>
+<div class="navlinks">
+<a href="#overview">Overview</a>
+<a href="#monitoring">Monitoring</a>
+<a href="#features">Features</a>
+<a href="#technology">Technology</a>
+</div>
+
+<div class="status">● PROJECT ONLINE</div>
+
+</nav>
+</div>
 </header>
 
 <main>
 
-  <div class="hero" id="overview">
-    <div class="container">
-      <div class="eyebrow">Industrial Internet of Things</div>
+<!-- HERO -->
 
-      <h1>Smarter Factories.<br><span>Intelligent Monitoring.</span></h1>
+<div class="hero" id="overview">
+<div class="container">
 
-      <p>
-        IndusPulse is an ESP8266-based Smart Industrial IoT Monitoring
-        System designed to monitor environmental conditions and
-        machine-area activity, automate ventilation and deliver
-        monitoring data to a cloud dashboard.
-      </p>
+<div class="eyebrow">Industrial Internet of Things</div>
 
-      <div class="buttons">
-        <a class="btn btn-primary" href="#monitoring">
-          Explore Live System ↓
-        </a>
+<h1>
+Smarter Factories.<br>
+<span>Intelligent Monitoring.</span>
+</h1>
 
-        <a class="btn btn-secondary"
-           href="https://creator.circzy.com/#/p/ZnuRdKuab6"
-           target="_blank" rel="noopener">
-          Open Circzy Simulation ↗
-        </a>
-      </div>
-    </div>
-  </div>
+<p>
+IndusPulse is an ESP8266-based Smart Industrial IoT Monitoring
+System designed to monitor environmental conditions and
+machine-area activity, automate ventilation and deliver
+monitoring data to a cloud dashboard.
+</p>
 
-  <section id="monitoring">
-    <div class="container">
+<div class="buttons">
 
-      <div class="section-heading">
-        <div class="eyebrow">Integrated Control Centre</div>
-        <h2>Live Monitoring & Simulation</h2>
-        <p>
-          Access the cloud monitoring dashboard and ESP8266 circuit
-          simulation from one interface.
-        </p>
-      </div>
+<a class="btn primary" href="#monitoring">
+Explore Project ↓
+</a>
 
-      <div class="monitor-grid">
+<a class="btn secondary"
+href="https://creator.circzy.com/#/p/ZnuRdKuab6"
+target="_blank" rel="noopener">
+Open Simulation ↗
+</a>
 
-        <!-- ADAFRUIT DASHBOARD -->
-        <article class="panel">
-          <div class="panel-header">
-            <div>
-              <h3>Cloud Monitoring Dashboard</h3>
-              <small>Adafruit IO · Factory data</small>
-            </div>
-            <small><span class="live-dot"></span>Cloud</small>
-          </div>
+</div>
+</div>
+</div>
 
-          <div class="frame-wrap">
-            <iframe
-              id="dashboardFrame"
-              title="IndusPulse Adafruit IO Dashboard"
-              src="https://io.adafruit.com/Aarush18/dashboards/iot-enabled-smartfactory?kiosk=true"
-              loading="lazy"
-              allowfullscreen>
-            </iframe>
-          </div>
+<!-- PLATFORM ACCESS -->
 
-          <div class="frame-note">
-            Public, view-only Adafruit IO dashboard.
-          </div>
+<section id="monitoring">
+<div class="container">
 
-          <div class="panel-actions">
-            <a class="btn btn-primary"
-               href="https://io.adafruit.com/Aarush18/dashboards/iot-enabled-smartfactory?kiosk=true"
-               target="_blank" rel="noopener">
-              Open Full Dashboard ↗
-            </a>
-          </div>
-        </article>
+<div class="section-title">
+<div class="eyebrow">Integrated Control Centre</div>
+<h2>Project Access Centre</h2>
+<p>Access both IndusPulse platforms from one central webpage.</p>
+</div>
 
-        <!-- CIRCZY SIMULATOR -->
-        <article class="panel">
-          <div class="panel-header">
-            <div>
-              <h3>ESP8266 Circuit Simulation</h3>
-              <small>Circzy · Interactive simulator</small>
-            </div>
-            <small>NodeMCU ESP-12E</small>
-          </div>
+<div class="monitor-grid">
 
-          <div class="frame-wrap">
-            <iframe
-              id="simulationFrame"
-              title="IndusPulse Circzy Simulation"
-              src="https://creator.circzy.com/#/p/ZnuRdKuab6"
-              loading="lazy"
-              allowfullscreen>
-            </iframe>
-          </div>
+<!-- ADAFRUIT -->
 
-          <div class="frame-note">
-            Circzy may require visitors to sign in before opening
-            the simulator.
-          </div>
+<article class="card">
 
-          <div class="panel-actions">
-            <a class="btn btn-primary"
-               href="https://creator.circzy.com/#/p/ZnuRdKuab6"
-               target="_blank" rel="noopener">
-              Open Full Simulation ↗
-            </a>
-          </div>
-        </article>
+<div class="card-top">
+<h3>Cloud Monitoring Dashboard</h3>
+<p>Adafruit IO · Factory data monitoring</p>
+</div>
 
-      </div>
+<div class="card-body">
 
-      <p class="disclaimer">
-        Note: Embedded content availability depends on the security
-        and access policies of the respective platforms. If a panel
-        does not load, use its Open button above.
-      </p>
+<div class="platform-icon">☁</div>
 
-    </div>
-  </section>
+<h4>Factory Monitoring System</h4>
 
-  <section id="features">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">System Capabilities</div>
-        <h2>Key Project Features</h2>
-        <p>Environmental monitoring, automated response and cloud connectivity.</p>
-      </div>
+<p>
+View temperature, humidity, machine-area activity,
+ventilation fan status and high-temperature alerts
+through the Adafruit IO cloud dashboard.
+</p>
 
-      <div class="features">
+<div class="tags">
+<span class="tag">Temperature</span>
+<span class="tag">Humidity</span>
+<span class="tag">Machine Activity</span>
+<span class="tag">Fan Status</span>
+<span class="tag">Alerts</span>
+</div>
 
-        <div class="feature">
-          <div class="symbol">🌡️</div>
-          <h3>Temperature Monitoring</h3>
-          <p>DHT11 sensor measures factory-area temperature and supports automatic fan control.</p>
-        </div>
+</div>
 
-        <div class="feature">
-          <div class="symbol">💧</div>
-          <h3>Humidity Monitoring</h3>
-          <p>Monitors ambient humidity and transmits readings to the cloud dashboard.</p>
-        </div>
+<div class="card-bottom">
 
-        <div class="feature">
-          <div class="symbol">🚶</div>
-          <h3>Motion Detection</h3>
-          <p>HC-SR505 PIR sensor detects movement in the monitored factory area.</p>
-        </div>
+<a class="btn primary"
+href="https://io.adafruit.com/Aarush18/dashboards/iot-enabled-smartfactory?kiosk=true"
+target="_blank" rel="noopener">
+Open Live Dashboard ↗
+</a>
 
-        <div class="feature">
-          <div class="symbol">🌀</div>
-          <h3>Automatic Ventilation</h3>
-          <p>Controls the ventilation fan when the measured temperature reaches 35°C.</p>
-        </div>
+<div class="access-note">
+Public view-only dashboard · No Adafruit login required
+</div>
 
-        <div class="feature">
-          <div class="symbol">🚨</div>
-          <h3>High Temperature Alert</h3>
-          <p>Activates the red LED and buzzer when temperature reaches 40°C.</p>
-        </div>
+</div>
+</article>
 
-        <div class="feature">
-          <div class="symbol">☁️</div>
-          <h3>Cloud Connectivity</h3>
-          <p>Publishes five monitoring values to Adafruit IO through Wi-Fi and HTTPS.</p>
-        </div>
+<!-- CIRCZY -->
 
-      </div>
-    </div>
-  </section>
+<article class="card">
 
-  <section id="technology">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Technical Stack</div>
-        <h2>Technologies & Components</h2>
-        <p>Hardware, embedded programming and cloud monitoring.</p>
-      </div>
+<div class="card-top">
+<h3>ESP8266 Circuit Simulation</h3>
+<p>Circzy · Interactive circuit simulator</p>
+</div>
 
-      <div class="tech-grid">
-        <div class="tech">ESP8266 NodeMCU</div>
-        <div class="tech">DHT11 Sensor</div>
-        <div class="tech">HC-SR505 PIR</div>
-        <div class="tech">L298N Driver</div>
-        <div class="tech">DC Motor</div>
-        <div class="tech">LED & Buzzer</div>
-        <div class="tech">Arduino C++</div>
-        <div class="tech">Adafruit IO</div>
-        <div class="tech">Wi-Fi</div>
-        <div class="tech">HTTPS</div>
-        <div class="tech">Circzy Simulator</div>
-        <div class="tech">GitHub Pages</div>
-      </div>
-    </div>
-  </section>
+<div class="card-body">
 
-  <section>
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">System Design</div>
-        <h2>How IndusPulse Works</h2>
-      </div>
+<div class="platform-icon">⚙</div>
 
-      <div class="architecture">
-        <div class="arch-item">DHT11 Temperature & Humidity</div>
-        <div class="arch-item">HC-SR505 Motion Sensor</div>
+<h4>SmartFactory Simulation</h4>
 
-        <div class="arrow">↓</div>
+<p>
+Explore the ESP8266 NodeMCU circuit, sensors,
+motor-control arrangement, embedded program and
+simulated system operation.
+</p>
 
-        <div class="arch-item">ESP8266 NodeMCU ESP-12E</div>
+<div class="tags">
+<span class="tag">ESP8266 NodeMCU</span>
+<span class="tag">DHT11</span>
+<span class="tag">PIR Sensor</span>
+<span class="tag">DC Motor</span>
+<span class="tag">Automation</span>
+</div>
 
-        <div class="arrow">↓</div>
+</div>
 
-        <div class="arch-item">Automated Fan Control</div>
-        <div class="arch-item">LED & Buzzer Alerts</div>
+<div class="card-bottom">
 
-        <div class="arrow">↓ Wi-Fi / HTTPS</div>
+<a class="btn primary"
+href="https://creator.circzy.com/#/p/ZnuRdKuab6"
+target="_blank" rel="noopener">
+Open Circzy Simulation ↗
+</a>
 
-        <div class="arch-item">Adafruit IO Cloud Platform</div>
+<div class="access-note">
+Circzy may require Google sign-in to run the simulation.
+</div>
 
-        <div class="arrow">↓</div>
+</div>
+</article>
 
-        <div class="arch-item">Integrated IndusPulse Monitoring Website</div>
-      </div>
-    </div>
-  </section>
+</div>
+</div>
+</section>
 
-  <section>
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Control Logic</div>
-        <h2>Automated Response Conditions</h2>
-      </div>
+<!-- FEATURES -->
 
-      <div class="features">
-        <div class="feature">
-          <h3>Below 35°C</h3>
-          <p>Ventilation fan remains OFF.</p>
-        </div>
+<section id="features">
+<div class="container">
 
-        <div class="feature">
-          <h3>At or above 35°C</h3>
-          <p>Ventilation fan turns ON.</p>
-        </div>
+<div class="section-title">
+<div class="eyebrow">System Capabilities</div>
+<h2>Key Project Features</h2>
+<p>Environmental sensing, automatic response and cloud connectivity.</p>
+</div>
 
-        <div class="feature">
-          <h3>At or above 40°C</h3>
-          <p>Fan remains ON and high-temperature LED and buzzer alerts activate.</p>
-        </div>
-      </div>
+<div class="features">
 
-      <p class="disclaimer">
-        These are the programmed simulation thresholds, not certified
-        industrial safety limits.
-      </p>
-    </div>
-  </section>
+<div class="feature">
+<div class="emoji">🌡️</div>
+<h3>Temperature Monitoring</h3>
+<p>DHT11 measures factory-area temperature and supports automatic fan control.</p>
+</div>
 
-  <section>
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Project Information</div>
-        <h2>About This Project</h2>
-      </div>
+<div class="feature">
+<div class="emoji">💧</div>
+<h3>Humidity Monitoring</h3>
+<p>Measures ambient humidity and sends readings to the cloud dashboard.</p>
+</div>
 
-      <div class="feature">
-        <p>
-          IndusPulse demonstrates how an affordable microcontroller,
-          environmental sensors and cloud technology can be combined
-          to develop an industrial monitoring prototype. The system
-          monitors temperature, humidity and movement, performs
-          automatic ventilation control and provides local alerts.
-          Sensor information is transmitted to an Adafruit IO cloud
-          dashboard for remote viewing.
-        </p>
+<div class="feature">
+<div class="emoji">🚶</div>
+<h3>Motion Detection</h3>
+<p>HC-SR505 PIR detects movement in the monitored factory area.</p>
+</div>
 
-        <p style="margin-top:14px;color:var(--muted);font-size:13px;">
-          Development and validation were performed in a virtual
-          simulation environment. Physical hardware deployment has
-          not yet been verified.
-        </p>
-      </div>
-    </div>
-  </section>
+<div class="feature">
+<div class="emoji">🌀</div>
+<h3>Automatic Ventilation</h3>
+<p>Turns the ventilation fan ON when temperature reaches 35°C.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">🚨</div>
+<h3>Temperature Alerts</h3>
+<p>Activates the red LED and buzzer when temperature reaches 40°C.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">☁️</div>
+<h3>Cloud Connectivity</h3>
+<p>Transmits five monitoring values to Adafruit IO using Wi-Fi and HTTPS.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section id="technology">
+<div class="container">
+
+<div class="section-title">
+<div class="eyebrow">Technical Stack</div>
+<h2>Technologies & Components</h2>
+<p>Embedded hardware, programming and cloud monitoring.</p>
+</div>
+
+<div class="techgrid">
+<div class="tech">ESP8266 NodeMCU</div>
+<div class="tech">DHT11 Sensor</div>
+<div class="tech">HC-SR505 PIR</div>
+<div class="tech">L298N Driver</div>
+<div class="tech">DC Motor</div>
+<div class="tech">LED & Buzzer</div>
+<div class="tech">Arduino C++</div>
+<div class="tech">Adafruit IO</div>
+<div class="tech">Wi-Fi</div>
+<div class="tech">HTTPS</div>
+<div class="tech">Circzy Simulator</div>
+<div class="tech">GitHub Pages</div>
+</div>
+
+</div>
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section>
+<div class="container">
+
+<div class="section-title">
+<div class="eyebrow">System Architecture</div>
+<h2>How IndusPulse Works</h2>
+</div>
+
+<div class="architecture">
+
+<div class="arch">DHT11 Temperature & Humidity</div>
+<div class="arch">HC-SR505 Motion Sensor</div>
+
+<div class="arrow">↓</div>
+
+<div class="arch">ESP8266 NodeMCU ESP-12E</div>
+
+<div class="arrow">↓</div>
+
+<div class="arch">Automatic Fan Control</div>
+<div class="arch">LED & Buzzer Alerts</div>
+
+<div class="arrow">↓ Wi-Fi / HTTPS</div>
+
+<div class="arch">Adafruit IO Cloud Platform</div>
+
+<div class="arrow">↓</div>
+
+<div class="arch">Remote Monitoring Website</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTROL LOGIC -->
+
+<section>
+<div class="container">
+
+<div class="section-title">
+<div class="eyebrow">Control Logic</div>
+<h2>Automated Response Conditions</h2>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<h3>Below 35°C</h3>
+<p>Ventilation fan remains OFF.</p>
+</div>
+
+<div class="feature">
+<h3>At or above 35°C</h3>
+<p>Ventilation fan turns ON.</p>
+</div>
+
+<div class="feature">
+<h3>At or above 40°C</h3>
+<p>Fan remains ON and high-temperature LED and buzzer alerts activate.</p>
+</div>
+
+</div>
+
+<p style="color:var(--muted);font-size:12px;margin-top:12px">
+These are the programmed simulation thresholds, not certified industrial safety limits.
+</p>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section>
+<div class="container">
+
+<div class="section-title">
+<div class="eyebrow">Project Information</div>
+<h2>About IndusPulse</h2>
+</div>
+
+<div class="about">
+
+IndusPulse demonstrates how a microcontroller, environmental
+sensors and cloud technology can be combined to develop an
+industrial monitoring prototype. The system monitors
+temperature, humidity and movement, performs automatic
+ventilation control and provides local alerts. Sensor
+information is transmitted to an Adafruit IO cloud dashboard
+for remote viewing.
+
+<br><br>
+
+Development and validation were performed in a virtual
+simulation environment. Physical hardware deployment has
+not yet been verified.
+
+</div>
+</div>
+</section>
 
 </main>
 
 <footer>
-  <div class="container">
-    <div class="brand">INDUS<span>PULSE</span></div>
-    <p>Smart Industrial IoT Monitoring System</p>
-    <p style="margin-top:12px;">
-      Built with ESP8266 · Sensors · Automation · Cloud IoT
-    </p>
-    <p style="margin-top:18px;">
-      © 2026 IndusPulse. Academic Engineering Project.
-    </p>
-  </div>
+<div class="container">
+
+<div class="logo">INDUS<span>PULSE</span></div>
+
+<p>Smart Industrial IoT Monitoring System</p>
+<p>ESP8266 · Sensors · Automation · Cloud IoT</p>
+
+<p style="margin-top:17px">
+© 2026 IndusPulse · Academic Engineering Project
+</p>
+
+</div>
 </footer>
 
 </body>
