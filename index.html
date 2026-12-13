@@ -21,6 +21,7 @@
   --cyan: #43c9e8;
   --blue: #358ff0;
   --green: #3bdda1;
+  --red: #ff657a;
 }
 
 * {
@@ -141,9 +142,7 @@ h1 span { color: var(--cyan); }
   transition: .2s;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
+.btn:hover { transform: translateY(-2px); }
 
 .primary {
   background: linear-gradient(120deg, #2185ed, #24b9d3);
@@ -258,9 +257,7 @@ section { padding: 48px 0; }
   padding: 18px 22px;
 }
 
-.card-bottom .btn {
-  width: 100%;
-}
+.card-bottom .btn { width: 100%; }
 
 .access-note {
   color: var(--muted);
@@ -269,11 +266,184 @@ section { padding: 48px 0; }
   text-align: center;
 }
 
+/* LIVE DASHBOARD */
+
+.live-dashboard {
+  background: linear-gradient(145deg,#101d2e,#0d1725);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 28px;
+  box-shadow: 0 18px 50px #0003;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.dashboard-heading h3 { font-size: 23px; }
+
+.dashboard-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.connection-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 7px 12px;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e6ad4d;
+}
+
+.connection-dot.connected {
+  background: var(--green);
+  box-shadow: 0 0 10px #3bdda1aa;
+}
+
+.connection-dot.error { background: var(--red); }
+
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+.live-card {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.live-card h4 {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.live-value {
+  font-size: clamp(30px,4vw,42px);
+  line-height: 1.25;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.live-sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.status-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.status-tile strong { font-size: 13px; }
+
+.live-pill {
+  flex-shrink: 0;
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.live-on {
+  background: #174d3c;
+  color: #65e6b5;
+}
+
+.live-off {
+  background: #493039;
+  color: #ff9ca9;
+}
+
+.live-neutral {
+  background: #3a3b32;
+  color: #f3d58b;
+}
+
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.dashboard-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.refresh-button { background: #245c86; }
+
+.reset-button { background: #b82c42; }
+
+.dashboard-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.dashboard-message {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 13px;
+  min-height: 20px;
+}
+
+.turnstile-area {
+  margin-top: 18px;
+  min-height: 65px;
+}
+
+.dashboard-footnote {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
 /* FEATURES */
 
 .features {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 16px;
 }
 
@@ -303,7 +473,7 @@ section { padding: 48px 0; }
 
 .techgrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4,1fr);
   gap: 12px;
 }
 
@@ -368,20 +538,25 @@ footer .logo { margin-bottom: 8px; }
 
 /* RESPONSIVE */
 
-@media(max-width: 850px) {
+@media(max-width:850px) {
   .monitor-grid { grid-template-columns: 1fr; }
-  .features { grid-template-columns: repeat(2, 1fr); }
-  .techgrid { grid-template-columns: repeat(2, 1fr); }
+  .features { grid-template-columns: repeat(2,1fr); }
+  .techgrid { grid-template-columns: repeat(2,1fr); }
+  .status-grid { grid-template-columns: 1fr; }
 }
 
-@media(max-width: 560px) {
+@media(max-width:560px) {
   .navlinks { display: none; }
   .hero { padding: 55px 0 40px; }
   .hero p { font-size: 14px; }
   .features { grid-template-columns: 1fr; }
   .card-body { padding: 22px; }
+  .live-dashboard { padding: 18px; }
+  .live-grid { grid-template-columns: 1fr; }
 }
 </style>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body>
@@ -548,6 +723,87 @@ Circzy may require Google sign-in to run the simulation.
 </article>
 
 </div>
+
+<!-- CUSTOM LIVE DASHBOARD -->
+
+<div class="live-dashboard" id="live-dashboard">
+
+<div class="dashboard-heading">
+<div>
+<div class="eyebrow">Live Cloud Telemetry</div>
+<h3>IndusPulse Control Dashboard</h3>
+<p>Live values are read from the five Adafruit IO feeds.</p>
+</div>
+
+<div class="connection-state">
+<span class="connection-dot" id="connectionDot"></span>
+<span id="connectionText">Connecting to cloud…</span>
+</div>
+</div>
+
+<div class="live-grid">
+
+<div class="live-card">
+<h4>Factory Temperature</h4>
+<div class="live-value"><span id="temperatureValue">--</span> °C</div>
+<div class="live-sub">Temperature sensor reading</div>
+</div>
+
+<div class="live-card">
+<h4>Factory Humidity</h4>
+<div class="live-value"><span id="humidityValue">--</span> %</div>
+<div class="live-sub">Relative humidity reading</div>
+</div>
+
+</div>
+
+<div class="status-grid">
+
+<div class="status-tile">
+<strong>Machine Activity</strong>
+<span class="live-pill live-neutral" id="machineStatus">--</span>
+</div>
+
+<div class="status-tile">
+<strong>Factory Fan</strong>
+<span class="live-pill live-neutral" id="fanStatus">--</span>
+</div>
+
+<div class="status-tile">
+<strong>High Temperature Alert</strong>
+<span class="live-pill live-neutral" id="alertStatus">--</span>
+</div>
+
+</div>
+
+<div class="dashboard-actions">
+
+<button class="dashboard-button refresh-button" id="refreshButton" type="button">
+↻ Refresh Readings
+</button>
+
+<button class="dashboard-button reset-button" id="resetButton" type="button">
+Reset Dashboard to Zero
+</button>
+
+</div>
+
+<div class="turnstile-area">
+<div id="turnstileWidget"></div>
+</div>
+
+<p class="dashboard-message" id="dashboardMessage" role="status" aria-live="polite">
+Loading the latest Adafruit IO readings…
+</p>
+
+<p class="dashboard-footnote">
+Reset adds a new zero-valued data point to each of the five feeds;
+it does not erase feed history. The ESP8266 can publish fresh
+readings again when the simulation is running.
+</p>
+
+</div>
+
 </div>
 </section>
 
@@ -752,5 +1008,279 @@ not yet been verified.
 </div>
 </footer>
 
+<script>
+/*
+  IMPORTANT:
+  - Only the public Turnstile SITE key belongs here.
+  - Never put AIO_KEY or TURNSTILE_SECRET in this file.
+*/
+const WORKER_BASE = "https://flat-bush-551c.aarushssoni18.workers.dev";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAGtTPE8kU8rzZQMP";
+
+const FEEDS = {
+  temperature: "temperature",
+  humidity: "humidity",
+  machine: "machine-activity",
+  fan: "fan-status",
+  alert: "tempreture-alert"
+};
+
+const byId = id => document.getElementById(id);
+
+let verificationToken = "";
+let widgetId = null;
+let loading = false;
+let resetting = false;
+
+function connection(state, text) {
+  byId("connectionDot").className =
+    "connection-dot" + (state ? " " + state : "");
+
+  byId("connectionText").textContent = text;
+}
+
+function message(text, error = false) {
+  byId("dashboardMessage").textContent = text;
+  byId("dashboardMessage").style.color =
+    error ? "#ff8b9b" : "var(--muted)";
+}
+
+function indicator(id, value, onText, offText) {
+  const isOn = Number(value) === 1;
+  const element = byId(id);
+
+  element.textContent = isOn ? onText : offText;
+  element.className =
+    "live-pill " + (isOn ? "live-on" : "live-off");
+}
+
+function shown(value) {
+  if (value === null || value === undefined || value === "") {
+    return "--";
+  }
+
+  const number = Number(value);
+
+  return Number.isFinite(number) ? String(number) : "--";
+}
+
+/* READ FIVE ADAFRUIT IO FEEDS */
+
+async function loadDashboard() {
+  if (loading) return;
+
+  loading = true;
+  byId("refreshButton").disabled = true;
+
+  try {
+    const response = await fetch(
+      WORKER_BASE + "/api/feeds",
+      { cache: "no-store" }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success || !result.feeds) {
+      throw new Error(
+        result.error || "Could not retrieve feed readings."
+      );
+    }
+
+    const feeds = result.feeds;
+
+    byId("temperatureValue").textContent =
+      shown(feeds[FEEDS.temperature]);
+
+    byId("humidityValue").textContent =
+      shown(feeds[FEEDS.humidity]);
+
+    indicator(
+      "machineStatus",
+      feeds[FEEDS.machine],
+      "ACTIVE",
+      "INACTIVE"
+    );
+
+    indicator(
+      "fanStatus",
+      feeds[FEEDS.fan],
+      "ON",
+      "OFF"
+    );
+
+    indicator(
+      "alertStatus",
+      feeds[FEEDS.alert],
+      "ALERT",
+      "NORMAL"
+    );
+
+    connection("connected", "Connected to Adafruit IO");
+
+    message(
+      "Readings updated: " +
+      new Date().toLocaleTimeString()
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    connection("error", "Connection problem");
+
+    message(
+      "Unable to load readings. Check Worker deployment, CORS and Adafruit IO settings.",
+      true
+    );
+
+  } finally {
+    loading = false;
+    byId("refreshButton").disabled = false;
+  }
+}
+
+/* RESET ALL FIVE FEEDS */
+
+async function resetDashboard() {
+  if (resetting) return;
+
+  if (!verificationToken) {
+    message(
+      "Complete the Cloudflare verification before resetting.",
+      true
+    );
+    return;
+  }
+
+  const confirmed = window.confirm(
+    "Reset all five dashboard feeds to zero? This adds new zero readings but does not erase feed history."
+  );
+
+  if (!confirmed) return;
+
+  resetting = true;
+
+  byId("resetButton").disabled = true;
+  byId("refreshButton").disabled = true;
+
+  const token = verificationToken;
+  verificationToken = "";
+
+  message("Verifying and resetting all five feeds…");
+
+  try {
+    const response = await fetch(
+      WORKER_BASE + "/api/reset",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ token }),
+        cache: "no-store"
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Reset request failed."
+      );
+    }
+
+    await loadDashboard();
+
+    message(
+      "Dashboard reset successfully. All five feeds now have a latest value of zero."
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    message(
+      error.message || "Reset failed. Please try again.",
+      true
+    );
+
+  } finally {
+    resetting = false;
+
+    byId("resetButton").disabled = false;
+    byId("refreshButton").disabled = false;
+
+    if (window.turnstile && widgetId !== null) {
+      window.turnstile.reset(widgetId);
+    }
+  }
+}
+
+/* CLOUDFLARE TURNSTILE */
+
+function setupTurnstile() {
+  if (!window.turnstile || widgetId !== null) return;
+
+  widgetId = window.turnstile.render(
+    "#turnstileWidget",
+    {
+      sitekey: TURNSTILE_SITE_KEY,
+      theme: "dark",
+
+      callback: function(token) {
+        verificationToken = token;
+
+        message(
+          "Verification complete. You can now reset the dashboard."
+        );
+      },
+
+      "expired-callback": function() {
+        verificationToken = "";
+
+        message(
+          "Verification expired. Please complete it again.",
+          true
+        );
+      },
+
+      "error-callback": function() {
+        verificationToken = "";
+
+        message(
+          "Cloudflare verification could not load. Refresh and try again.",
+          true
+        );
+      }
+    }
+  );
+}
+
+/* BUTTON EVENTS */
+
+byId("refreshButton").addEventListener(
+  "click",
+  loadDashboard
+);
+
+byId("resetButton").addEventListener(
+  "click",
+  resetDashboard
+);
+
+/* INITIAL LOAD AND AUTOMATIC REFRESH */
+
+loadDashboard();
+
+setInterval(loadDashboard, 10000);
+
+const turnstileTimer = setInterval(function() {
+  if (window.turnstile) {
+    clearInterval(turnstileTimer);
+    setupTurnstile();
+  }
+}, 300);
+
+</script>
+
 </body>
 </html>
+
